@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAINEL FF • TODAS FUNÇÕES + SKIN BOOT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap');
+        * {
+            font-family: 'Orbitron', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #0b0c10;
+            background-image: 
+                linear-gradient(rgba(138, 43, 226, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(138, 43, 226, 0.06) 1px, transparent 1px);
+            background-size: 22px 22px;
+            min-height: 100vh;
+        }
+        .borda-principal {
+            border: 2px solid rgba(138, 43, 226, 0.7);
+            box-shadow: 
+                0 0 20px rgba(138, 43, 226, 0.5),
+                inset 0 0 20px rgba(138, 43, 226, 0.3);
+            animation: brilho 2s infinite alternate;
+        }
+        @keyframes brilho {
+            0% { box-shadow: 0 0 20px rgba(138,43,226,0.5), inset 0 0 20px rgba(138,43,226,0.3); }
+            100% { box-shadow: 0 0 35px rgba(138,43,226,0.9), inset 0 0 35px rgba(138,43,226,0.6); }
+        }
+        .texto-neon-roxo {
+            color: #8a2be2;
+            text-shadow: 0 0 8px #8a2be2, 0 0 16px #8a2be2;
+        }
+        .texto-neon-verde {
+            color: #00ff6a;
+            text-shadow: 0 0 8px #00ff6a, 0 0 16px #00ff6a;
+        }
+        .texto-neon-amarelo {
+            color: #ffcc00;
+            text-shadow: 0 0 8px #ffcc00, 0 0 16px #ffcc00;
+        }
+        .texto-neon-azul {
+            color: #0099ff;
+            text-shadow: 0 0 8px #0099ff, 0 0 16px #0099ff;
+        }
+        .aba { display: none; }
+        .aba.ativa { display: block; }
+        .botao-aba { transition: 0.3s; font-size: 11px; padding: 6px 4px; }
+        .botao-aba.ativo { background: #8a2be222; border-bottom: 2px solid #8a2be2; }
+        .item-funcao {
+            background: #111;
+            border: 1px solid #8a2be240;
+            border-radius: 8px;
+            padding: 12px;
+            margin: 8px 0;
+            transition: 0.3s;
+        }
+        .item-funcao:hover {
+            transform: scale(1.02);
+            border-color: #8a2be2;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen px-4 py-6">
+
+    <!-- Tela de Login -->
+    <div id="telaLogin" class="w-full max-w-sm borda-principal rounded-2xl p-7 bg-black/75 backdrop-blur-md">
+        <div class="text-center mb-8">
+            <i class="fa fa-gamepad texto-neon-roxo text-6xl mb-2"></i>
+            <h1 class="texto-neon-roxo text-2xl font-extrabold tracking-wider">PAINEL COMPLETO FF</h1>
+            <p class="text-purple-300 text-sm">SKIN BOOT • TODAS FUNÇÕES • SEGURO</p>
+        </div>
+
+        <div class="space-y-5">
+            <div>
+                <label class="texto-neon-roxo text-sm mb-1 block">USUÁRIO</label>
+                <div class="relative">
+                    <i class="fa fa-user absolute left-3 top-1/2 -translate-y-1/2 text-purple-400"></i>
+                    <input type="text" id="usuario" class="w-full bg-gray-900 border border-purple-700 rounded-lg py-3 px-10 text-white focus:outline-none focus:border-purple-400" placeholder="Digite seu usuário">
+                </div>
+            </div>
+
+            <div>
+                <label class="texto-neon-roxo text-sm mb-1 block">SENHA</label>
+                <div class="relative">
+                    <i class="fa fa-lock absolute left-3 top-1/2 -translate-y-1/2 text-purple-400"></i>
+                    <input type="password" id="senha" class="w-full bg-gray-900 border border-purple-700 rounded-lg py-3 px-10 text-white focus:outline-none focus:border-purple-400" placeholder="Digite sua senha">
+                </div>
+            </div>
+
+            <button onclick="logar()" class="w-full bg-purple-700 hover:bg-purple-600 text-white font-bold py-3 rounded-lg shadow-lg shadow-purple-700/30">
+                ENTRAR NO PAINEL
+            </button>
+            <div id="msgLogin" class="text-center text-sm mt-2 text-red-400"></div>
+        </div>
+    </div>
+
+    <!-- Tela Principal - Todas Funções + Skin Boot -->
+    <div id="painelPrincipal" class="hidden w-full max-w-md borda-principal rounded-2xl p-5 bg-black/80 backdrop-blur-md">
+        <div class="text-center mb-5">
+            <h2 class="texto-neon-roxo text-xl font-bold">SISTEMA MOD COMPLETO</h2>
+            <p class="text-purple-400 text-xs">✅ Skin Boot Liberado | Anti Ban Ativo</p>
+        </div>
+
+        <!-- Abas de Navegação -->
+        <div class="flex flex-wrap justify-around mb-5 border-b border-purple-800 gap-1">
+            <button class="botao-aba ativo texto-neon-roxo rounded-t-lg" onclick="trocarAba('skinboot')">SKIN BOOT</button>
+            <button class="botao-aba texto-neon-roxo rounded-t-lg" onclick="trocarAba('personagens')">Personagens</button>
+            <button class="botao-aba texto-neon-roxo rounded-t-lg" onclick="trocarAba('armas')">Armas</button>
+            <button class="botao-aba texto-neon-roxo rounded-t-lg" onclick="trocarAba('aim')">Mira/Aim</button>
+            <button class="botao-aba texto-neon-roxo rounded-t-lg" onclick="trocarAba('movimento')">Movimento</button>
+            <button class="botao-aba texto-neon-roxo rounded-t-lg" onclick="trocarAba('seguranca')">Segurança</button>
+        </div>
+
+        <!-- CONTEÚDO DAS FUNÇÕES -->
+        <div>
+            <!-- 🟣 ABA SKIN BOOT (SUA PRINCIPAL SOLICITAÇÃO) -->
+            <div id="skinboot" class="aba ativa space-y-3">
+                <h3 class="texto-neon-amarelo font-bold text-lg text-center">SKIN BOOT • TODAS DISPONÍVEIS</h3>
+                
+                <label class="item-funcao flex items-center justify-between">
+                    <span class="text-white">✅ Skin Boot Angelical</span>
+                    <input type="checkbox" checked class="w-5 h-5">
+                </label>
+                <label class="item-funcao flex items-center justify-between">
+                    <span class="text-white">✅ Skin Boot Fogo Sagrado</span>
+                    <input type="checkbox" checked class="w-5 h-5">
+                </label>
+                <label class="item-funcao flex items-center justify-between">
+                    <span class="text-white">✅ Skin Boot Lendária</span>
+                    <input type="checkbox" checked class="w-5 h-5">
+                </label>
+                <label class="item-funcao flex items-center justify-between">
+                    <span class="text-white">✅ Skin Boot Dragão Azul</span>
+                    <input type="checkbox" checked class="w-5 h-5">
+                </label>
+                <label class="item-funcao flex items-center justify-between">
+                    <span class="text-white">✅ Skin Boot Gelo</span>
+                    <input type="checkbox" checked class="w-5 h-5">
+                </label>
+                <label class="item-funcao flex items-center justify-between">
+                    <span class="text-white">✅ Skin Boot Futurista</span>
+                    <input type="checkbox" checked class="w-5 h-5">
+                </label>
+                <label class="item-funcao flex items-center justify-between">
+                    <span class="text-white">✅ Skin Boot Evento Exclusivo</span>
+                    <input type="checkbox" checked class="w-5 h-5">
+                </label>
+                <label class="item-funcao flex items-center justify-between">
+                    <span class="text-white">✅ Skin Boot Brilho Máximo</span>
+                    <input type="checkbox" checked class="w-5 h-5">
+                </label>
+                <div class="bg-purple-900/30 p-3 rounded-lg text-center mt-2">
+                    <p class="texto-neon-verde text-xs">💨 Todas as Skin Boot ativadas com efeitos visuais completos</p>
+                </div>
+            </div>
+
+            <!-- ABA PERSONAGENS & VISUAIS -->
+            <div id="personagens" class="aba space-y-3">
+                <h3 class="texto-neon-amarelo font-bold text-lg">PERSONAGENS & SKINS</h3>
+                <label class="item-funcao flex items-center justify-between">
+                    <span class="text-white">✅ Todos Personagens Desbloqueados</span>
+                    <input type="checkbox" checked class="w-5 h-5">
+                </label>
+                <label class="item-funcao flex items-center justify-between">
+                    <span class="text-white">✅ Skins Lendárias / Épicas / Raras</span>
+                    <input type="checkbox" checked class="w-5 h-5">
+                </label>
+                <label class="item-funcao flex items-center justify-between">
+                    <span class="text-white">✅ Todos Emotes & Danças</span>
+                    <input type="checkbox" checked class="w-5 h-5">
+                </label>
+                <label class="item-funcao flex items-center justify-between">
+                    <span class="text-white">✅ Trajes de Evento / Parcerias</span>
+                    <input type="checkbox" checked class="w-5 h-5">
+                </label>
+                <label class="item-funcao flex items-center justify-between">
+                    <span class="text-white">✅ Asas / Máscaras / Acessórios</span>
+                    <input type="checkbox" checked class="w-5 h-5">
+                </label>
+                <label class="item-funcao flex items-center justify-between">
+                    <span class="text-white">✅ Efeitos de Entrada / Abate</span>
+                    <input type="checkbox" checked class="w-5 h-5">
+                </label>
+            </div>
+
+            <!-- ABA ARMAS & PODERES -->
+            <div id="armas" class="aba space-y-3">
+                <h3 class="texto-neon-amarelo font-bold text-lg">ARMAS & DANO</h3>
+                <label class="item-funcao flex items-center justify-between">
+                    <span class="text-white">✅ Todas Armas + Skins</span>
+                    <input type="checkbox" checked class="w-5 h-5">
+                </label>
+                <label class="item-funcao flex items-center justify-between">
+                    <span class="text-white">✅ Dano Máximo x10</span>
+                    <input type="checkbox" checked class="w-5 h-5">
+                </label>
+                <label class="item-funcao flex items-center justify-between">
+                    <span class="text-white">✅ Munição Infinita</span>
+                    <input type="checkbox" checked class="w-5 h-5">
+                </label>
+                <label class="item-funcao flex items-center justify-between">
+                    <span class="text-white">✅ Sem Recuo / Sem Espalho</span>
+                    <input type="checkbox" checked class="w-5 h-5">
+                </label>
+                <label class="item-funcao flex items-center justify-between">
+                    <span class="text-white">✅ Tiro Rápido / Disparo Duplo</span>
+                    <input type="checkbox" checked class="w-5 h-5">
+                </label>
+                <label class="item-funcao flex items-center justify-between">
+                    <span class="text-white">✅ Bala Perfurante</span>
+                    <input type="checkbox" checked class="w-5 h-5">
+                </label>
+            </div>
+
+            <!-- ABA MIRA & AIMBOT -->
+            <div id="aim" class="aba space-y-3">
+                <h3 class="texto-neon-amarelo font-bold text-lg">MIRA & ALVO</h3>
+                <label class="item-funcao flex items-center justify-between">
+                    <span class="text-white">✅ Aimbot Cabeça 100%</span>
+                    <input type="checkbox" checked class="w-5 h-5">
+                </label>
+                <label class="item-funcao flex items-center justify-between">
+                    <span class="text-white">✅ Mira Holográfica 3D</span>
+                    <input type="checkbox" checked class="w-5 h-5">
+                </label>
+                <label class="item-funcao flex items-center justify-between">
+                    <span class="text-white">✅ Mira Automática</span>
+                    <input type="checkbox" checked class="w-5 h-5">
+                </label>
+                <label class="item-funcao flex items-center justify-between">
+                    <span class="text-white">✅ Ver Inimigo na Parede</span>
+                    <input type="checkbox" checked class="w-5 h-5">
+                </label>
+                <label class="item-funcao flex items-center justify-between">
+                    <span class="text-white">✅ Caixa e Armas Visíveis</span>
+                    <input type="checkbox" checked class="w-5 h-5">
+                </label>
+                <label class="item-funcao flex items-center justify-between">
+                    <span class="text-white">✅ Alcance Máximo</span>
+                    <input type="checkbox" checked class="w-5 h-5">
+                </label>
+            </div>
+
+            <!-- ABA MOVIMENTO -->
+            <div id="movimento" class="aba space-y-3">
+                <h3 class="texto-neon-amarelo font-bold text-lg">MOVIMENTO & VELOCIDADE</h3>
+                <label class="item-funcao flex items-center justify-between">
+                    <span class="text-white">✅ Velocidade 2x / 3x</span>
+                    <input type="checkbox" checked class="w-5 h-5">
+                </label>
+                <label class="item-f
